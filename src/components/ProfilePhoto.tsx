@@ -4,7 +4,7 @@ export default function ProfilePhoto() {
   return (
     <div className="about-photo-placeholder">
       <img
-        src="/images/jonathan.jpg"
+        src="/images/Jonathan.jpeg"
         alt="Jonathan Joba Aina"
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'var(--radius-lg)' }}
         onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}

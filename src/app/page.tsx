@@ -36,9 +36,8 @@ export default function Home() {
                 projects &amp; solve hard problems.
               </h1>
               <p className="hero-sub">
-                Senior Product Manager, Project Manager &amp; Researcher with 7+ years
-                delivering fintech, EdTech, and digital transformation products across Nigeria.
-                Currently Head of Product at Moneta Technology.
+                Senior Product Manager &amp; Researcher with 7+ years delivering fintech,
+                EdTech, and digital transformation products across Nigeria.
               </p>
               <div className="hero-actions">
                 <a href="#contact" className="btn btn-primary">Get in touch</a>
@@ -54,7 +53,7 @@ export default function Home() {
                   </div>
                   <div>
                     <div className="hero-card-name">Jonathan Joba Aina</div>
-                    <div className="hero-card-title">Senior PM · Project Manager · Researcher</div>
+                    <div className="hero-card-title">Senior PM · Researcher</div>
                   </div>
                 </div>
                 <div className="hero-card-divider" />
@@ -100,7 +99,7 @@ export default function Home() {
                   <div className="about-stat-lbl">Transactions delivered</div>
                 </div>
                 <div>
-                  <div className="about-stat-num">40%</div>
+                  <div className="about-stat-num">73%</div>
                   <div className="about-stat-lbl">User growth driven</div>
                 </div>
               </div>
@@ -108,23 +107,26 @@ export default function Home() {
 
             <div>
               <div className="section-label">About me</div>
-              <h2 className="section-title">Product strategist. Project leader. Researcher at heart.</h2>
+              <h2 className="section-title">Product strategist. Researcher at heart.</h2>
               <div className="about-body">
                 <p>
-                  I&apos;m Jonathan Joba Aina — a Senior Product Manager and Project Manager based in Abuja, Nigeria,
-                  with 7+ years of experience delivering digital payment and fintech products across Nigeria&apos;s
+                  I&apos;m Jonathan Joba Aina, a Senior Product Manager based in Abuja, Nigeria,
+                  with 7+ years of experience delivering IT software, digital payment and fintech products across Nigeria&apos;s
                   financial ecosystem.
                 </p>
                 <p>
-                  At Moneta Technology, I own the product roadmap for payment infrastructure solutions, having
-                  generated ₦1B+ in transaction value and driven 40% mobile banking adoption growth across three
-                  Microfinance Banks. I&apos;ve led cross-functional teams of 12+, managed CBN regulatory compliance,
-                  and delivered 5+ payment gateway integrations.
+                  At Moneta Technology, I lead the product development and roadmap for Banking aggregation,
+                  helping Microfinance Banks scale with technology. Under my product leadership, the platform
+                  has delivered ₦1B+ in transaction value, onboarded different Microfinance Banks usisng different Core Banking Application (CBA), and grown
+                  mobile banking adoption by 73%.
                 </p>
                 <p>
-                  I&apos;m also the founder of <strong>Ryters Spot Limited</strong> — a specialist research and advisory
-                  firm — and co-founder of <strong>Flogeros Impact Limited</strong>. I believe great products are built
-                  at the intersection of clear thinking, deep empathy, and disciplined execution.
+                  I&apos;m also the founder of{' '}
+                  <a href="https://www.theryters.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--clr-navy)', fontWeight: 600 }}>Ryters Spot Limited</a>
+                  {' '}and co-founder of{' '}
+                  <a href="https://www.flogeros.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--clr-navy)', fontWeight: 600 }}>Flogeros Impact Limited</a>.
+                  {' '}I believe great products are built at the intersection of clear thinking,
+                  deep empathy, and disciplined execution.
                 </p>
               </div>
 
@@ -167,23 +169,23 @@ export default function Home() {
                     date: 'Feb 2024 – Present',
                     role: 'Head of Product (Banking Aggregation)',
                     org: 'Moneta Technology · Abuja',
-                    desc: 'Delivered 5+ gateway integrations, ₦1B+ transaction value, and 40% mobile banking adoption growth across 3 Microfinance Banks. Built KPI dashboards and translated CBN regulations into 20+ compliance workflows.',
+                    desc: 'Worked with multiple Microfinance Banks to scale their digital financial services leading to increased customer trust, higher usage of digital channels, and measurable growth in revenue and market presence. Built KPI dashboards and automated loan application for Microfinance Banks.',
                   },
                   {
                     date: 'Aug 2023 – Jan 2024',
-                    role: 'Project Lead / Product Manager',
+                    role: 'Product Manager',
                     org: 'Moneta Technology · Abuja',
                     desc: 'Managed full product lifecycle for two mobile banking apps. Launched a marketplace generating 1,000+ transactions in two months, exceeding revenue projections by 30%. Led PCI-DSS compliance initiatives.',
                   },
                   {
                     date: 'Apr 2021 – Jul 2023',
-                    role: 'Product Owner / Project Manager',
+                    role: 'Product Owner',
                     org: 'Dreamlabs Nigeria Limited · Abuja',
                     desc: 'Led E-Transcript Automation processing 7,628 requests with 95% delivery success, reducing turnaround time by 50%. Directed transition from manual ops to fully automated self-service platform.',
                   },
                   {
                     date: 'Sep 2018 – Mar 2021',
-                    role: 'Associate Project Manager / Coordinator',
+                    role: 'Associate Project Manager',
                     org: 'Dreamlabs Nigeria Limited · Abuja',
                     desc: 'Redesigned UX workflows increasing platform usability by 90%. Maintained 100% customer retention through iterative stakeholder management.',
                   },
@@ -247,15 +249,15 @@ export default function Home() {
                 <div className="timeline">
                   {[
                     {
-                      date: '2022 – Present',
+                      date: '2021 – Present',
                       role: 'Founder',
                       org: 'Ryters Spot Limited',
                       desc: 'Research, advisory, and digital transformation services for organisations across Africa.',
                     },
                     {
-                      date: 'Co-founder',
-                      role: 'Flogeros Impact Limited',
-                      org: '',
+                      date: '2021 – Present',
+                      role: 'Co-founder',
+                      org: 'Flogeros Impact Limited',
                       desc: 'Social impact organisation focused on community development and youth empowerment.',
                     },
                     {
@@ -263,6 +265,18 @@ export default function Home() {
                       role: 'Product Manager (Volunteer)',
                       org: 'SPARA Global',
                       desc: 'Leading product roadmap execution and PRD authoring for a 500+ user platform.',
+                    },
+                    {
+                      date: '2025 – Present',
+                      role: 'Product Manager (Volunteer)',
+                      org: 'Ghealead Trauma Recovery',
+                      desc: 'Managing design and implementation of therapy platform supporting 50+ weekly clients.',
+                    },
+                    {
+                      date: 'Aug 2025 – Present',
+                      role: 'Product Manager (Volunteer)',
+                      org: 'Femi Lazarus Digital Library',
+                      desc: 'Delivered cross-functional digital library platform; authored PRD covering 25+ user stories.',
                     },
                   ].map(item => (
                     <div key={item.role + item.org} className="tl-item">

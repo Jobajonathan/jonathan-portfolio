@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'CV — Jonathan Joba Aina',
-  description: 'Curriculum Vitae of Jonathan Joba Aina — Senior Product Manager, Project Manager & Researcher.',
+  description: 'Curriculum Vitae of Jonathan Joba Aina — Senior Product Manager & Researcher.',
 }
 
 const Section = ({ title }: { title: string }) => (
@@ -26,7 +26,7 @@ export default function CVPage() {
               <div>
                 <h1 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', marginBottom: '0.3rem' }}>Jonathan Joba Aina</h1>
                 <p style={{ color: 'var(--clr-gold)', fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.75rem' }}>
-                  Senior Product Manager · Project Manager · Researcher
+                  Senior Product Manager · Researcher
                 </p>
                 <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.82rem', color: 'var(--clr-ink-3)' }}>
                   <span>📍 Abuja, Nigeria</span>
@@ -53,7 +53,7 @@ export default function CVPage() {
           <section style={{ marginBottom: '2.5rem' }}>
             <Section title="Professional Summary" />
             <p style={{ color: 'var(--clr-ink-2)', lineHeight: 1.75 }}>
-              Product Manager and Project Manager with 7+ years of experience delivering digital payment
+              Product Manager with 7+ years of experience delivering digital payment
               and fintech products across Nigeria&apos;s financial ecosystem. Defined product roadmaps,
               authored Product Requirements Documents (PRDs), and led development teams through Agile
               sprints. Successfully deployed products handling over ₦1 billion in transactions and increased
@@ -159,7 +159,7 @@ export default function CVPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               {[
                 {
-                  date: '2022 – Present',
+                  date: '2021 – Present',
                   role: 'Founder',
                   org: 'Ryters Spot Limited · Abuja, Nigeria',
                   bullets: [
@@ -168,7 +168,7 @@ export default function CVPage() {
                   ],
                 },
                 {
-                  date: 'Co-founder',
+                  date: '2021 – Present',
                   role: 'Co-founder',
                   org: 'Flogeros Impact Limited',
                   bullets: [
