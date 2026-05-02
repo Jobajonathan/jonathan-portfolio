@@ -349,6 +349,8 @@ img { max-width: 100%; display: block; }
   font-family: var(--font-heading);
   font-size: 3rem;
   box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
 }
 .about-photo-placeholder span {
   font-size: 0.85rem;

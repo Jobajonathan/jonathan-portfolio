@@ -1,7 +1,7 @@
 ---
 title: "Thinking in Systems: The Mental Model Every Product Manager Needs"
 date: "2026-04-20"
-tag: "Product"
+category: "Product Management"
 excerpt: "Most product failures aren't caused by bad execution — they're caused by failing to understand the system you're operating in."
 emoji: "🧭"
 ---

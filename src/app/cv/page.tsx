@@ -3,9 +3,15 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'CV — Jonathan Aina',
-  description: 'Curriculum Vitae of Jonathan Aina — Product Manager & Researcher.',
+  title: 'CV — Jonathan Joba Aina',
+  description: 'Curriculum Vitae of Jonathan Joba Aina — Senior Product Manager, Project Manager & Researcher.',
 }
+
+const Section = ({ title }: { title: string }) => (
+  <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--clr-gold)', marginBottom: '1.25rem', paddingBottom: '0.5rem', borderBottom: '2px solid var(--clr-gold)' }}>
+    {title}
+  </div>
+)
 
 export default function CVPage() {
   return (
@@ -18,17 +24,23 @@ export default function CVPage() {
           <div className="container" style={{ maxWidth: 860 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
               <div>
-                <h1 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', marginBottom: '0.4rem' }}>Jonathan Aina</h1>
-                <p style={{ color: 'var(--clr-gold)', fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1rem', marginBottom: '0.5rem' }}>Product Manager &amp; Researcher</p>
+                <h1 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', marginBottom: '0.3rem' }}>Jonathan Joba Aina</h1>
+                <p style={{ color: 'var(--clr-gold)', fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.75rem' }}>
+                  Senior Product Manager · Project Manager · Researcher
+                </p>
                 <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.82rem', color: 'var(--clr-ink-3)' }}>
                   <span>📍 Abuja, Nigeria</span>
+                  <a href="tel:+2347062057116" style={{ color: 'var(--clr-ink-3)' }}>📱 +234 706 205 7116</a>
                   <a href="mailto:ainajonathanjoba@gmail.com" style={{ color: 'var(--clr-ink-3)' }}>📧 ainajonathanjoba@gmail.com</a>
                   <a href="https://jonathan.theryters.com" style={{ color: 'var(--clr-ink-3)' }}>🌐 jonathan.theryters.com</a>
                 </div>
+                <div style={{ display: 'flex', gap: '1rem', marginTop: '0.6rem', fontSize: '0.8rem', color: 'var(--clr-ink-3)' }}>
+                  <a href="https://x.com/JonathanJaina" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--clr-ink-3)' }}>𝕏 @JonathanJaina</a>
+                  <a href="http://instagram.com/jonathanjaina/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--clr-ink-3)' }}>📸 @jonathanjaina</a>
+                </div>
               </div>
-              <div style={{ display: 'flex', gap: '0.75rem' }}>
-                <a href="/jonathan-aina-cv.pdf" download className="btn btn-gold btn-sm">⬇ Download PDF</a>
-                <Link href="/" className="btn btn-outline btn-sm">← Back</Link>
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                <Link href="/" className="btn btn-outline btn-sm">← Back home</Link>
               </div>
             </div>
           </div>
@@ -39,68 +51,165 @@ export default function CVPage() {
 
           {/* Summary */}
           <section style={{ marginBottom: '2.5rem' }}>
-            <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '0.78rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--clr-gold)', marginBottom: '0.75rem', paddingBottom: '0.5rem', borderBottom: '2px solid var(--clr-gold)' }}>
-              Professional Summary
-            </div>
+            <Section title="Professional Summary" />
             <p style={{ color: 'var(--clr-ink-2)', lineHeight: 1.75 }}>
-              Strategic Product Manager and Researcher with 5+ years of experience building and scaling digital products across technology,
-              education, and advisory sectors. Co-founder of Ryters Spot Limited, where I lead digital transformation engagements, EdTech
-              initiatives, and research projects for clients across Africa. Adept at translating complex user needs into clear product
-              requirements, aligning stakeholders, and driving measurable outcomes.
+              Product Manager and Project Manager with 7+ years of experience delivering digital payment
+              and fintech products across Nigeria&apos;s financial ecosystem. Defined product roadmaps,
+              authored Product Requirements Documents (PRDs), and led development teams through Agile
+              sprints. Successfully deployed products handling over ₦1 billion in transactions and increased
+              active users by 40%. Founder of Ryters Spot Limited and co-founder of Flogeros Impact Limited.
+              Skilled in conducting user research, managing stakeholders, and tracking KPIs to ensure timely
+              delivery and operational reliability.
             </p>
           </section>
 
-          {/* Experience */}
+          {/* Core Competencies */}
           <section style={{ marginBottom: '2.5rem' }}>
-            <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '0.78rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--clr-gold)', marginBottom: '1.25rem', paddingBottom: '0.5rem', borderBottom: '2px solid var(--clr-gold)' }}>
-              Work Experience
+            <Section title="Core Competencies" />
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              {[
+                'Product Strategy', 'Roadmapping', 'PRD Authoring', 'OKR Setting',
+                'Agile / Scrum', 'Waterfall', 'Risk Management', 'Budget Oversight',
+                'Stakeholder Engagement', 'CBN Regulatory Compliance', 'PCI-DSS',
+                'Payment Gateway Integration', 'Core Banking Systems', 'User Research',
+                'KPI Dashboards', 'Vendor Management', 'Change Management', 'Resource Planning',
+                'Process Automation', 'API Integrations',
+              ].map(skill => (
+                <span key={skill} style={{ background: 'var(--clr-surface)', border: '1.5px solid var(--clr-border)', borderRadius: '100px', padding: '4px 12px', fontSize: '0.78rem', fontFamily: 'var(--font-heading)', fontWeight: 600, color: 'var(--clr-ink-2)' }}>
+                  {skill}
+                </span>
+              ))}
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+          </section>
+
+          {/* Professional Experience */}
+          <section style={{ marginBottom: '2.5rem' }}>
+            <Section title="Professional Experience" />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
               {[
                 {
-                  date: '2022 – Present',
-                  role: 'Co-Founder & Product Lead',
-                  org: 'Ryters Spot Limited',
-                  location: 'Abuja, Nigeria',
+                  date: 'February 2024 – Present',
+                  role: 'Head of Product (Banking Aggregation)',
+                  org: 'Moneta Technology · Abuja, Nigeria',
                   bullets: [
-                    'Lead product strategy and roadmapping for digital transformation and EdTech client engagements',
-                    'Manage end-to-end delivery of research and advisory projects for 20+ clients across Africa',
-                    'Built and launched theryters.com — a full-stack Next.js client portal with Supabase backend',
-                    'Established research methodology frameworks adopted across all client projects',
-                    'Grew the business from 0 to 20+ active clients in under 2 years',
+                    'Owned and executed the product roadmap for payment infrastructure solutions, delivering 5+ gateway integrations and expanding the super-agent network to cover all operational regions',
+                    'Developed and executed go-to-market strategy generating ₦1B+ transaction value and 10K+ transaction volume within five months',
+                    'Increased mobile banking adoption by 40% across three Microfinance Banks through targeted growth campaigns',
+                    'Translated CBN regulations into actionable product requirements, implementing 20+ compliance checklists and workflows to ensure uninterrupted operations',
+                    'Built and maintained KPI dashboards tracking transaction success rates, settlement timelines, and agent performance',
+                    'Designed KPI management dashboard for bank staff performance tracking, increasing transparency and efficiency by over 57%',
                   ],
                 },
                 {
-                  date: '2020 – 2022',
-                  role: 'Product Manager',
-                  org: 'Technology Company',
-                  location: 'Remote',
+                  date: 'August 2023 – January 2024',
+                  role: 'Project Lead / Product Manager',
+                  org: 'Moneta Technology · Abuja, Nigeria',
                   bullets: [
-                    'Owned the product roadmap for a SaaS platform serving 5,000+ users',
-                    'Ran quarterly user research cycles — interviews, surveys, usability testing',
-                    'Shipped 3 major feature releases that improved monthly active user retention by 30%',
-                    'Facilitated weekly sprint planning and backlog grooming sessions with engineering team',
+                    'Managed full product lifecycle for two mobile banking applications with multi-channel payment capabilities',
+                    'Launched marketplace application generating 1,000+ transactions within two months, exceeding revenue projections by 30%',
+                    'Led PCI-DSS compliance initiatives and implemented payment security enhancements, reducing fraud incidents',
+                    'Balanced customer experience optimisation with regulatory compliance through iterative Agile improvements',
                   ],
                 },
                 {
-                  date: '2018 – 2020',
-                  role: 'Research Analyst',
-                  org: 'Management Consulting Firm',
-                  location: 'Lagos, Nigeria',
+                  date: 'April 2021 – July 2023',
+                  role: 'Product Owner / Project Manager',
+                  org: 'Dreamlabs Nigeria Limited · Abuja, Nigeria',
                   bullets: [
-                    'Delivered market research, competitive analysis, and policy briefs for 10+ clients',
-                    'Led stakeholder interviews and focus groups across public and private sector engagements',
-                    'Prepared executive-level presentations and strategy recommendations',
+                    'Championed E-Transcript Automation initiative processing 7,628 requests with 95% delivery success rate, reducing turnaround time by 50%',
+                    'Presented a comprehensive business case to executive leadership resulting in full-scale digital transformation approval',
+                    'Directed the transition from manual operations to a fully automated self-service platform',
+                    'Instituted a digital service fee model that generated a sustainable revenue stream',
+                    'Led POS rollout: merchant onboarding, payment processor integration, and field terminal activation across retail outlets',
+                  ],
+                },
+                {
+                  date: 'September 2018 – March 2021',
+                  role: 'Associate Project Manager / Project Coordinator',
+                  org: 'Dreamlabs Nigeria Limited · Abuja, Nigeria',
+                  bullets: [
+                    'Redesigned user experience workflows, increasing platform usability by 90%',
+                    'Maintained 100% customer retention through iterative stakeholder management and needs analysis',
+                    'Coordinated day-to-day project activities across multiple workstreams',
+                    'Supported onboarding of new institutional clients, managing requirements intake and internal handoffs',
                   ],
                 },
               ].map(job => (
                 <div key={job.role}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.25rem', marginBottom: '0.25rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.25rem', marginBottom: '0.3rem' }}>
                     <div>
                       <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--clr-ink)', fontSize: '0.97rem' }}>{job.role}</span>
-                      <span style={{ color: 'var(--clr-ink-3)', fontSize: '0.85rem', marginLeft: '0.5rem' }}>· {job.org} · {job.location}</span>
+                      <div style={{ color: 'var(--clr-ink-3)', fontSize: '0.82rem', marginTop: '0.1rem' }}>{job.org}</div>
                     </div>
-                    <span style={{ fontFamily: 'var(--font-heading)', fontSize: '0.78rem', fontWeight: 700, color: 'var(--clr-gold)' }}>{job.date}</span>
+                    <span style={{ fontFamily: 'var(--font-heading)', fontSize: '0.75rem', fontWeight: 700, color: 'var(--clr-gold)', whiteSpace: 'nowrap' }}>{job.date}</span>
+                  </div>
+                  <ul style={{ paddingLeft: '1.25rem', marginTop: '0.5rem' }}>
+                    {job.bullets.map(b => (
+                      <li key={b} style={{ fontSize: '0.875rem', color: 'var(--clr-ink-2)', marginBottom: '0.35rem', lineHeight: 1.65 }}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Volunteer / Founding Roles */}
+          <section style={{ marginBottom: '2.5rem' }}>
+            <Section title="Founding & Volunteer Roles" />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+              {[
+                {
+                  date: '2022 – Present',
+                  role: 'Founder',
+                  org: 'Ryters Spot Limited · Abuja, Nigeria',
+                  bullets: [
+                    'Founded and leads a specialist research, advisory, and digital transformation firm',
+                    'Delivers EdTech, product management, and research engagements for organisations across Africa',
+                  ],
+                },
+                {
+                  date: 'Co-founder',
+                  role: 'Co-founder',
+                  org: 'Flogeros Impact Limited',
+                  bullets: [
+                    'Social impact organisation focused on community development and youth empowerment in Nigeria',
+                  ],
+                },
+                {
+                  date: 'January 2026 – Present',
+                  role: 'Product Manager (Volunteer)',
+                  org: 'SPARA Global',
+                  bullets: [
+                    'Coordinating development team across weekly sprint cycles; authored PRD covering 20+ functional requirements',
+                    'Conducting product research for a platform targeting 500+ users',
+                  ],
+                },
+                {
+                  date: '2025 – Present',
+                  role: 'Product Manager (Volunteer)',
+                  org: 'Ghealead Trauma Recovery',
+                  bullets: [
+                    'Managing design and implementation of therapy platform supporting 50+ weekly clients',
+                    'Directed 8+ Agile sprint cycles to ensure timely delivery',
+                  ],
+                },
+                {
+                  date: 'August 2025 – Present',
+                  role: 'Product Manager (Volunteer)',
+                  org: 'Femi Lazarus Digital Library',
+                  bullets: [
+                    'Delivered cross-functional digital library platform coordinating 4 developers',
+                    'Authored comprehensive PRD covering 25+ user stories and system specifications',
+                  ],
+                },
+              ].map(job => (
+                <div key={job.role + job.org}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.25rem', marginBottom: '0.3rem' }}>
+                    <div>
+                      <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--clr-ink)', fontSize: '0.95rem' }}>{job.role}</span>
+                      <div style={{ color: 'var(--clr-ink-3)', fontSize: '0.82rem', marginTop: '0.1rem' }}>{job.org}</div>
+                    </div>
+                    <span style={{ fontFamily: 'var(--font-heading)', fontSize: '0.75rem', fontWeight: 700, color: 'var(--clr-gold)', whiteSpace: 'nowrap' }}>{job.date}</span>
                   </div>
                   <ul style={{ paddingLeft: '1.25rem', marginTop: '0.4rem' }}>
                     {job.bullets.map(b => (
@@ -114,58 +223,32 @@ export default function CVPage() {
 
           {/* Education */}
           <section style={{ marginBottom: '2.5rem' }}>
-            <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '0.78rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--clr-gold)', marginBottom: '1.25rem', paddingBottom: '0.5rem', borderBottom: '2px solid var(--clr-gold)' }}>
-              Education
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <Section title="Education" />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
               {[
-                { date: '2015 – 2019', degree: "Bachelor's Degree", school: 'Nigerian University', note: 'Second Class Upper Honours' },
+                { date: '2024', degree: 'Professional Diploma in Product Management', school: 'MTF Institute' },
+                { date: '2023', degree: 'Scrum Master Certification', school: 'Udemy' },
+                { date: '2022', degree: 'PMP Exam Prep', school: 'Dexnova Consulting' },
+                { date: '2012 – 2016', degree: 'B.A. Linguistics', school: 'University of Ilorin, Nigeria' },
               ].map(edu => (
                 <div key={edu.degree} style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.25rem' }}>
                   <div>
                     <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--clr-ink)', fontSize: '0.95rem' }}>{edu.degree}</div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--clr-ink-3)' }}>{edu.school} · {edu.note}</div>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--clr-ink-3)' }}>{edu.school}</div>
                   </div>
-                  <span style={{ fontFamily: 'var(--font-heading)', fontSize: '0.78rem', fontWeight: 700, color: 'var(--clr-gold)' }}>{edu.date}</span>
+                  <span style={{ fontFamily: 'var(--font-heading)', fontSize: '0.75rem', fontWeight: 700, color: 'var(--clr-gold)', whiteSpace: 'nowrap' }}>{edu.date}</span>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* Certifications */}
-          <section style={{ marginBottom: '2.5rem' }}>
-            <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '0.78rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--clr-gold)', marginBottom: '1.25rem', paddingBottom: '0.5rem', borderBottom: '2px solid var(--clr-gold)' }}>
-              Certifications
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '0.75rem' }}>
-              {[
-                { name: 'Product Management Certificate', issuer: 'PM School', year: '2023' },
-                { name: 'Google Data Analytics', issuer: 'Google / Coursera', year: '2022' },
-                { name: 'Certified ScrumMaster (CSM)', issuer: 'Scrum Alliance', year: '2021' },
-                { name: 'Digital Marketing Fundamentals', issuer: 'Google', year: '2020' },
-              ].map(cert => (
-                <div key={cert.name} style={{ background: 'var(--clr-surface)', border: '1.5px solid var(--clr-border)', borderRadius: 'var(--radius-sm)', padding: '0.75rem 1rem' }}>
-                  <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '0.875rem', color: 'var(--clr-ink)', marginBottom: '0.2rem' }}>{cert.name}</div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--clr-ink-3)' }}>{cert.issuer} · {cert.year}</div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Skills */}
+          {/* Tools */}
           <section>
-            <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '0.78rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--clr-gold)', marginBottom: '1.25rem', paddingBottom: '0.5rem', borderBottom: '2px solid var(--clr-gold)' }}>
-              Skills &amp; Tools
-            </div>
+            <Section title="Tools & Technologies" />
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-              {[
-                'Product Strategy', 'Roadmapping', 'OKR Setting', 'User Research', 'Usability Testing',
-                'Data Analysis', 'SQL', 'Figma', 'Agile/Scrum', 'Stakeholder Management',
-                'Digital Transformation', 'EdTech', 'Next.js', 'Supabase', 'Notion', 'Jira', 'Miro',
-                'Google Analytics', 'PowerPoint', 'Excel',
-              ].map(skill => (
-                <span key={skill} style={{ background: 'var(--clr-surface)', border: '1.5px solid var(--clr-border)', borderRadius: '100px', padding: '4px 12px', fontSize: '0.78rem', fontFamily: 'var(--font-heading)', fontWeight: 600, color: 'var(--clr-ink-2)' }}>
-                  {skill}
+              {['Jira', 'Confluence', 'Figma', 'Notion', 'Asana', 'Slack', 'Microsoft Office', 'Google Workspace', 'Agile / Scrum', 'Waterfall', 'KPI Dashboards', 'PCI-DSS Frameworks', 'API Integrations', 'CBN Compliance Workflows', 'Core Banking Systems', 'Payment Gateway Platforms', 'Google Analytics', 'Excel / Sheets'].map(tool => (
+                <span key={tool} style={{ background: 'var(--clr-surface)', border: '1.5px solid var(--clr-border)', borderRadius: '100px', padding: '4px 12px', fontSize: '0.78rem', fontFamily: 'var(--font-heading)', fontWeight: 600, color: 'var(--clr-ink-2)' }}>
+                  {tool}
                 </span>
               ))}
             </div>
@@ -182,7 +265,7 @@ export default function CVPage() {
             <li><Link href="/blog">Blog</Link></li>
             <li><a href="/#contact">Contact</a></li>
           </ul>
-          <p className="footer-copy">&copy; {new Date().getFullYear()} Jonathan Aina</p>
+          <p className="footer-copy">&copy; {new Date().getFullYear()} Jonathan Joba Aina</p>
         </div>
       </footer>
     </>

@@ -1,10 +1,20 @@
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import ContactForm from '@/components/ContactForm'
+import ProfilePhoto from '@/components/ProfilePhoto'
 import { getAllPosts } from '@/lib/posts'
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+}
+
+const CATEGORY_COLORS: Record<string, string> = {
+  'Product Management': '#1B4332',
+  'Project Management': '#1e40af',
+  'Leadership': '#7c3aed',
+  'Politics': '#b45309',
+  'Writing & Research': '#0e7490',
+  'Faith': '#be185d',
 }
 
 export default function Home() {
@@ -19,16 +29,16 @@ export default function Home() {
         <div className="container">
           <div className="hero-inner">
             <div>
-              <div className="hero-tag">Available for collaborations</div>
+              <div className="hero-tag">Open to opportunities</div>
               <h1>
                 Hi, I&apos;m <em>Jonathan.</em><br />
-                I build products &amp;<br />
-                decode complex problems.
+                I ship products, lead<br />
+                projects &amp; solve hard problems.
               </h1>
               <p className="hero-sub">
-                Product Manager, Researcher, and Strategist with a passion for
-                translating insights into outcomes — across tech, education, and
-                social impact.
+                Senior Product Manager, Project Manager &amp; Researcher with 7+ years
+                delivering fintech, EdTech, and digital transformation products across Nigeria.
+                Currently Head of Product at Moneta Technology.
               </p>
               <div className="hero-actions">
                 <a href="#contact" className="btn btn-primary">Get in touch</a>
@@ -38,16 +48,24 @@ export default function Home() {
 
             <div className="hero-visual">
               <div className="hero-card">
-                <div className="hero-card-name">Jonathan Aina</div>
-                <div className="hero-card-title">Product Manager &amp; Researcher</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.25rem' }}>
+                  <div style={{ width: 52, height: 52, borderRadius: '50%', overflow: 'hidden', border: '2px solid var(--clr-gold)', flexShrink: 0, background: 'var(--clr-navy)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.1rem' }}>
+                    JA
+                  </div>
+                  <div>
+                    <div className="hero-card-name">Jonathan Joba Aina</div>
+                    <div className="hero-card-title">Senior PM · Project Manager · Researcher</div>
+                  </div>
+                </div>
                 <div className="hero-card-divider" />
                 <div className="hero-skill-list">
                   {[
                     'Product Strategy & Roadmapping',
-                    'User Research & Analysis',
+                    'Agile / Scrum Delivery',
+                    'Fintech & Payment Systems',
                     'Digital Transformation',
-                    'EdTech & Social Impact',
-                    'Stakeholder Management',
+                    'User Research & PRD Authoring',
+                    'Stakeholder & Vendor Management',
                   ].map(s => (
                     <div key={s} className="hero-skill">
                       <div className="hero-skill-dot" />
@@ -57,7 +75,8 @@ export default function Home() {
                 </div>
                 <div className="hero-card-footer">
                   <span className="hero-badge">📍 Abuja, Nigeria</span>
-                  <span className="hero-badge">Open to work</span>
+                  <span className="hero-badge">7+ yrs exp</span>
+                  <span className="hero-badge">₦1B+ delivered</span>
                 </div>
               </div>
             </div>
@@ -70,51 +89,53 @@ export default function Home() {
         <div className="container">
           <div className="about-grid">
             <div className="about-photo-wrap">
-              <div className="about-photo-placeholder">
-                JA
-                <span>Add your photo</span>
-              </div>
+              <ProfilePhoto />
               <div className="about-stats">
                 <div>
-                  <div className="about-stat-num">5+</div>
+                  <div className="about-stat-num">7+</div>
                   <div className="about-stat-lbl">Years experience</div>
                 </div>
                 <div>
-                  <div className="about-stat-num">20+</div>
-                  <div className="about-stat-lbl">Projects delivered</div>
+                  <div className="about-stat-num">₦1B+</div>
+                  <div className="about-stat-lbl">Transactions delivered</div>
+                </div>
+                <div>
+                  <div className="about-stat-num">40%</div>
+                  <div className="about-stat-lbl">User growth driven</div>
                 </div>
               </div>
             </div>
 
             <div>
               <div className="section-label">About me</div>
-              <h2 className="section-title">Building at the intersection of people, process &amp; technology</h2>
+              <h2 className="section-title">Product strategist. Project leader. Researcher at heart.</h2>
               <div className="about-body">
                 <p>
-                  I&apos;m Jonathan Aina, a Product Manager and Researcher based in Abuja, Nigeria.
-                  My work sits at the crossroads of strategy, technology, and human behaviour —
-                  helping organisations turn ambiguity into clarity and clarity into shipped products.
+                  I&apos;m Jonathan Joba Aina — a Senior Product Manager and Project Manager based in Abuja, Nigeria,
+                  with 7+ years of experience delivering digital payment and fintech products across Nigeria&apos;s
+                  financial ecosystem.
                 </p>
                 <p>
-                  I co-founded Ryters Spot, a specialist research and advisory firm, where I lead
-                  digital transformation engagements, EdTech initiatives, and product management
-                  projects for clients across Africa and beyond.
+                  At Moneta Technology, I own the product roadmap for payment infrastructure solutions, having
+                  generated ₦1B+ in transaction value and driven 40% mobile banking adoption growth across three
+                  Microfinance Banks. I&apos;ve led cross-functional teams of 12+, managed CBN regulatory compliance,
+                  and delivered 5+ payment gateway integrations.
                 </p>
                 <p>
-                  When I&apos;m not managing products or leading research, I write about frameworks,
-                  mental models, and lessons from the field — things I wish someone had told me
-                  earlier in my career.
+                  I&apos;m also the founder of <strong>Ryters Spot Limited</strong> — a specialist research and advisory
+                  firm — and co-founder of <strong>Flogeros Impact Limited</strong>. I believe great products are built
+                  at the intersection of clear thinking, deep empathy, and disciplined execution.
                 </p>
               </div>
 
-              <div className="skills-grid" style={{ marginTop: '2rem' }}>
+              <div className="skills-grid">
                 {[
-                  { icon: '🧭', name: 'Product Management', desc: 'Roadmaps, OKRs, sprint planning, and stakeholder alignment' },
-                  { icon: '🔬', name: 'Research', desc: 'Qualitative & quantitative methods, synthesis, and insight delivery' },
-                  { icon: '⚡', name: 'Digital Strategy', desc: 'Transformation consulting and technology adoption frameworks' },
-                  { icon: '🎓', name: 'EdTech', desc: 'Learning experience design and educational technology solutions' },
-                  { icon: '📊', name: 'Data Analysis', desc: 'Turning raw data into actionable decisions' },
-                  { icon: '🤝', name: 'Advisory', desc: 'Strategic counsel for startups and established organisations' },
+                  { icon: '🧭', name: 'Product Management', desc: 'Roadmaps, PRDs, OKRs, sprint planning, KPI dashboards' },
+                  { icon: '📐', name: 'Project Management', desc: 'Agile & Waterfall, risk management, vendor coordination' },
+                  { icon: '🔬', name: 'Research', desc: 'User research, competitive analysis, market scoping' },
+                  { icon: '💳', name: 'Fintech & Payments', desc: 'Payment gateways, CBN compliance, PCI-DSS, core banking' },
+                  { icon: '⚡', name: 'Digital Transformation', desc: 'Process automation, legacy migration, change management' },
+                  { icon: '🎓', name: 'EdTech', desc: 'E-Transcript systems, digital library platforms, learning tech' },
                 ].map(s => (
                   <div key={s.name} className="skill-card">
                     <div className="skill-card-icon">{s.icon}</div>
@@ -134,32 +155,37 @@ export default function Home() {
           <div style={{ marginBottom: '2.5rem' }}>
             <div className="section-label">Career</div>
             <h2 className="section-title">Experience &amp; Education</h2>
-            <p className="section-sub">A track record of delivering across sectors and scales.</p>
+            <p className="section-sub">7+ years building and shipping digital products across fintech, EdTech &amp; advisory.</p>
           </div>
 
           <div className="cv-grid">
-            {/* Work */}
             <div>
               <div className="cv-col-title">Work Experience</div>
               <div className="timeline">
                 {[
                   {
-                    date: '2022 — Present',
-                    role: 'Co-Founder & Product Lead',
-                    org: 'Ryters Spot Limited · Abuja',
-                    desc: 'Leading product strategy, research operations, and client delivery across digital transformation and EdTech engagements.',
+                    date: 'Feb 2024 – Present',
+                    role: 'Head of Product (Banking Aggregation)',
+                    org: 'Moneta Technology · Abuja',
+                    desc: 'Delivered 5+ gateway integrations, ₦1B+ transaction value, and 40% mobile banking adoption growth across 3 Microfinance Banks. Built KPI dashboards and translated CBN regulations into 20+ compliance workflows.',
                   },
                   {
-                    date: '2020 — 2022',
-                    role: 'Product Manager',
-                    org: 'Tech Startup · Remote',
-                    desc: 'Owned the product roadmap, ran user research cycles, and shipped key features that improved retention by 30%.',
+                    date: 'Aug 2023 – Jan 2024',
+                    role: 'Project Lead / Product Manager',
+                    org: 'Moneta Technology · Abuja',
+                    desc: 'Managed full product lifecycle for two mobile banking apps. Launched a marketplace generating 1,000+ transactions in two months, exceeding revenue projections by 30%. Led PCI-DSS compliance initiatives.',
                   },
                   {
-                    date: '2018 — 2020',
-                    role: 'Research Analyst',
-                    org: 'Consulting Firm · Lagos',
-                    desc: 'Delivered market research, policy briefs, and strategic recommendations for public and private sector clients.',
+                    date: 'Apr 2021 – Jul 2023',
+                    role: 'Product Owner / Project Manager',
+                    org: 'Dreamlabs Nigeria Limited · Abuja',
+                    desc: 'Led E-Transcript Automation processing 7,628 requests with 95% delivery success, reducing turnaround time by 50%. Directed transition from manual ops to fully automated self-service platform.',
+                  },
+                  {
+                    date: 'Sep 2018 – Mar 2021',
+                    role: 'Associate Project Manager / Coordinator',
+                    org: 'Dreamlabs Nigeria Limited · Abuja',
+                    desc: 'Redesigned UX workflows increasing platform usability by 90%. Maintained 100% customer retention through iterative stakeholder management.',
                   },
                 ].map(item => (
                   <div key={item.role} className="tl-item">
@@ -175,34 +201,33 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Education */}
             <div>
               <div className="cv-col-title">Education &amp; Certifications</div>
               <div className="timeline">
                 {[
                   {
-                    date: '2023',
-                    role: 'Product Management Certificate',
-                    org: 'PM School · Online',
-                    desc: 'Advanced product management methodologies, metrics, and leadership.',
+                    date: '2024',
+                    role: 'Professional Diploma in Product Management',
+                    org: 'MTF Institute',
+                    desc: 'Advanced product strategy, metrics, and leadership.',
                   },
                   {
-                    date: '2015 — 2019',
-                    role: "Bachelor's Degree",
-                    org: 'University · Nigeria',
-                    desc: 'Graduated with honours. Focused on economics, research methods, and data analysis.',
+                    date: '2023',
+                    role: 'Scrum Master Certification',
+                    org: 'Udemy',
+                    desc: 'Agile delivery, sprint facilitation, and Scrum framework mastery.',
                   },
                   {
                     date: '2022',
-                    role: 'Google Data Analytics',
-                    org: 'Google · Coursera',
-                    desc: 'Data analysis, visualisation, and SQL fundamentals.',
+                    role: 'PMP Exam Prep',
+                    org: 'Dexnova Consulting',
+                    desc: 'Project management professional fundamentals and practice.',
                   },
                   {
-                    date: '2021',
-                    role: 'Agile & Scrum Certification',
-                    org: 'Scrum Alliance',
-                    desc: 'Certified ScrumMaster — agile delivery and sprint facilitation.',
+                    date: '2012 – 2016',
+                    role: 'B.A. Linguistics',
+                    org: 'University of Ilorin',
+                    desc: 'Bachelor\'s degree with focus on language, communication and analysis.',
                   },
                 ].map(item => (
                   <div key={item.role} className="tl-item">
@@ -216,11 +241,47 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+
+              <div style={{ marginTop: '2rem' }}>
+                <div className="cv-col-title">Volunteer &amp; Founding Roles</div>
+                <div className="timeline">
+                  {[
+                    {
+                      date: '2022 – Present',
+                      role: 'Founder',
+                      org: 'Ryters Spot Limited',
+                      desc: 'Research, advisory, and digital transformation services for organisations across Africa.',
+                    },
+                    {
+                      date: 'Co-founder',
+                      role: 'Flogeros Impact Limited',
+                      org: '',
+                      desc: 'Social impact organisation focused on community development and youth empowerment.',
+                    },
+                    {
+                      date: 'Jan 2026 – Present',
+                      role: 'Product Manager (Volunteer)',
+                      org: 'SPARA Global',
+                      desc: 'Leading product roadmap execution and PRD authoring for a 500+ user platform.',
+                    },
+                  ].map(item => (
+                    <div key={item.role + item.org} className="tl-item">
+                      <div className="tl-dot" />
+                      <div>
+                        <div className="tl-date">{item.date}</div>
+                        <div className="tl-role">{item.role}</div>
+                        <div className="tl-org">{item.org}</div>
+                        <div className="tl-desc">{item.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
           <div style={{ marginTop: '2.5rem', textAlign: 'center' }}>
-            <Link href="/cv" className="btn btn-outline">Download full CV →</Link>
+            <Link href="/cv" className="btn btn-outline">View full CV →</Link>
           </div>
         </div>
       </section>
@@ -236,17 +297,27 @@ export default function Home() {
             <Link href="/blog" className="btn btn-outline btn-sm">All posts →</Link>
           </div>
 
+          {/* Category pills */}
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
+            {['Product Management', 'Project Management', 'Leadership', 'Politics', 'Writing & Research', 'Faith'].map(cat => (
+              <Link key={cat} href={`/blog?category=${encodeURIComponent(cat)}`}
+                style={{ padding: '5px 14px', borderRadius: '100px', fontSize: '0.75rem', fontFamily: 'var(--font-heading)', fontWeight: 700, border: `1.5px solid ${CATEGORY_COLORS[cat] || 'var(--clr-border)'}`, color: CATEGORY_COLORS[cat] || 'var(--clr-ink-3)', background: `${CATEGORY_COLORS[cat]}12` || 'transparent', textDecoration: 'none', transition: 'all 0.15s' }}>
+                {cat}
+              </Link>
+            ))}
+          </div>
+
           {posts.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--clr-ink-3)', border: '1.5px dashed var(--clr-border)', borderRadius: 'var(--radius-md)' }}>
               <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>✍️</div>
               <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, marginBottom: '0.4rem' }}>No posts yet</div>
-              <div style={{ fontSize: '0.875rem' }}>Check back soon — insights are on their way.</div>
+              <div style={{ fontSize: '0.875rem' }}>Insights are on the way.</div>
             </div>
           ) : (
             <div className="blog-grid">
               {posts.map(post => (
                 <Link key={post.slug} href={`/blog/${post.slug}`} className="blog-card">
-                  <div className="blog-card-cover">
+                  <div className="blog-card-cover" style={{ background: `linear-gradient(135deg, ${CATEGORY_COLORS[post.category] || 'var(--clr-navy)'} 0%, ${CATEGORY_COLORS[post.category] || 'var(--clr-navy)'}99 100%)` }}>
                     {post.cover ? (
                       <img src={post.cover} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     ) : (
@@ -254,7 +325,7 @@ export default function Home() {
                     )}
                   </div>
                   <div className="blog-card-body">
-                    <div className="blog-card-tag">{post.tag}</div>
+                    <div className="blog-card-tag" style={{ color: CATEGORY_COLORS[post.category] || 'var(--clr-gold)' }}>{post.category}</div>
                     <div className="blog-card-title">{post.title}</div>
                     <div className="blog-card-excerpt">{post.excerpt}</div>
                     <div className="blog-card-meta">
@@ -275,7 +346,7 @@ export default function Home() {
           <div style={{ marginBottom: '2.5rem' }}>
             <div className="section-label">Contact</div>
             <h2 className="section-title">Let&apos;s work together</h2>
-            <p className="section-sub">Have a project, collaboration idea, or just want to say hello? I&apos;d love to hear from you.</p>
+            <p className="section-sub">Have a project, collaboration idea, or want to connect? I&apos;d love to hear from you.</p>
           </div>
 
           <div className="contact-grid">
@@ -283,8 +354,9 @@ export default function Home() {
               <div className="contact-info">
                 {[
                   { icon: '📧', label: 'Email', val: <a href="mailto:ainajonathanjoba@gmail.com">ainajonathanjoba@gmail.com</a> },
+                  { icon: '📱', label: 'Phone', val: <a href="tel:+2347062057116">+234 706 205 7116</a> },
                   { icon: '📍', label: 'Location', val: 'Abuja, Nigeria' },
-                  { icon: '🌐', label: 'Website', val: <a href="https://theryters.com" target="_blank" rel="noopener noreferrer">theryters.com</a> },
+                  { icon: '🌐', label: 'Company', val: <a href="https://theryters.com" target="_blank" rel="noopener noreferrer">theryters.com (Ryters Spot)</a> },
                 ].map(item => (
                   <div key={item.label} className="contact-item">
                     <div className="contact-icon">{item.icon}</div>
@@ -297,14 +369,15 @@ export default function Home() {
               </div>
 
               <div style={{ marginTop: '2rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                {[
-                  { label: 'LinkedIn', href: '#', icon: 'in' },
-                  { label: 'Twitter/X', href: '#', icon: '𝕏' },
-                ].map(s => (
-                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="social-pill">
-                    <span>{s.icon}</span> {s.label}
-                  </a>
-                ))}
+                <a href="https://x.com/JonathanJaina" target="_blank" rel="noopener noreferrer" className="social-pill">
+                  <span>𝕏</span> Twitter / X
+                </a>
+                <a href="http://instagram.com/jonathanjaina/" target="_blank" rel="noopener noreferrer" className="social-pill">
+                  <span>📸</span> Instagram
+                </a>
+                <a href="https://linkedin.com/in/jonathanaina" target="_blank" rel="noopener noreferrer" className="social-pill">
+                  <span>in</span> LinkedIn
+                </a>
               </div>
             </div>
 
@@ -323,7 +396,7 @@ export default function Home() {
             <li><a href="/blog">Blog</a></li>
             <li><a href="/#contact">Contact</a></li>
           </ul>
-          <p className="footer-copy">&copy; {new Date().getFullYear()} Jonathan Aina. All rights reserved.</p>
+          <p className="footer-copy">&copy; {new Date().getFullYear()} Jonathan Joba Aina. All rights reserved.</p>
         </div>
       </footer>
     </>

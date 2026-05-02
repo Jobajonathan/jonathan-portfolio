@@ -13,7 +13,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Lock body scroll when drawer open
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
@@ -30,11 +29,9 @@ export default function Navbar() {
           <ul className="nav-links">
             <li><a href="/#about">About</a></li>
             <li><a href="/#experience">Experience</a></li>
-            <li><a href="/#blog">Writing</a></li>
+            <li><Link href="/blog">Writing</Link></li>
+            <li><Link href="/cv">CV</Link></li>
             <li><a href="/#contact">Contact</a></li>
-            <li>
-              <a href="/blog" className="btn btn-outline btn-sm nav-cta">Blog</a>
-            </li>
           </ul>
 
           <button
@@ -53,10 +50,13 @@ export default function Navbar() {
       <div className={`nav-drawer ${open ? 'open' : ''}`} aria-hidden={!open}>
         <a href="/#about" onClick={() => setOpen(false)}>About</a>
         <a href="/#experience" onClick={() => setOpen(false)}>Experience</a>
-        <a href="/#blog" onClick={() => setOpen(false)}>Writing</a>
+        <Link href="/blog" onClick={() => setOpen(false)}>Writing</Link>
+        <Link href="/cv" onClick={() => setOpen(false)}>CV</Link>
         <a href="/#contact" onClick={() => setOpen(false)}>Contact</a>
-        <Link href="/blog" onClick={() => setOpen(false)} style={{ marginTop: '1rem', color: 'var(--clr-gold)' }}>Blog →</Link>
-        <Link href="/cv" onClick={() => setOpen(false)} style={{ color: 'rgba(255,255,255,0.5)', fontSize: '1rem', marginTop: '0.25rem' }}>Download CV</Link>
+        <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', marginTop: '1.5rem', paddingTop: '1.5rem', display: 'flex', gap: '1rem' }}>
+          <a href="https://x.com/JonathanJaina" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.9rem' }}>𝕏 Twitter</a>
+          <a href="http://instagram.com/jonathanjaina/" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.9rem' }}>Instagram</a>
+        </div>
       </div>
     </>
   )

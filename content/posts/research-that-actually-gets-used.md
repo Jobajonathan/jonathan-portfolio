@@ -1,7 +1,7 @@
 ---
 title: "The Research Nobody Reads (And How to Fix It)"
 date: "2026-03-10"
-tag: "Research"
+category: "Writing & Research"
 excerpt: "Most research reports end up in a folder no one opens. Here's the framework I use to make sure insights actually drive decisions."
 emoji: "🔬"
 ---

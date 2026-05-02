@@ -12,7 +12,7 @@ export type PostMeta = {
   title: string
   date: string
   excerpt: string
-  tag: string
+  category: string
   cover?: string
   emoji?: string
   readingTime: number
@@ -22,12 +22,23 @@ export type Post = PostMeta & {
   content: string
 }
 
+export const CATEGORIES = [
+  'Product Management',
+  'Project Management',
+  'Leadership',
+  'Politics',
+  'Writing & Research',
+  'Faith',
+] as const
+
+export type Category = typeof CATEGORIES[number]
+
 function wordsToMinutes(content: string) {
   const words = content.trim().split(/\s+/).length
   return Math.max(1, Math.ceil(words / 200))
 }
 
-export function getAllPosts(): PostMeta[] {
+export function getAllPosts(category?: string): PostMeta[] {
   if (!fs.existsSync(postsDir)) return []
 
   const files = fs.readdirSync(postsDir).filter(f => f.endsWith('.md'))
@@ -40,15 +51,16 @@ export function getAllPosts(): PostMeta[] {
       slug,
       title: data.title || slug,
       date: data.date ? new Date(data.date).toISOString() : new Date().toISOString(),
-      excerpt: data.excerpt || content.slice(0, 150).replace(/[#*>`]/g, '') + '…',
-      tag: data.tag || 'Thoughts',
+      excerpt: data.excerpt || content.slice(0, 160).replace(/[#*>`]/g, '') + '…',
+      category: data.category || data.tag || 'Product Management',
       cover: data.cover,
       emoji: data.emoji || '📝',
       readingTime: wordsToMinutes(content),
     } as PostMeta
   })
 
-  return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  const sorted = posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  return category ? sorted.filter(p => p.category === category) : sorted
 }
 
 export async function getPost(slug: string): Promise<Post | null> {
@@ -64,8 +76,8 @@ export async function getPost(slug: string): Promise<Post | null> {
     slug,
     title: data.title || slug,
     date: data.date ? new Date(data.date).toISOString() : new Date().toISOString(),
-    excerpt: data.excerpt || content.slice(0, 150).replace(/[#*>`]/g, '') + '…',
-    tag: data.tag || 'Thoughts',
+    excerpt: data.excerpt || content.slice(0, 160).replace(/[#*>`]/g, '') + '…',
+    category: data.category || data.tag || 'Product Management',
     cover: data.cover,
     emoji: data.emoji || '📝',
     readingTime: wordsToMinutes(content),

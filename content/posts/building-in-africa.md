@@ -1,7 +1,7 @@
 ---
 title: "What Building Tech Products in Africa Actually Taught Me"
 date: "2026-02-01"
-tag: "Insights"
+category: "Leadership"
 excerpt: "Frameworks designed in Silicon Valley don't always translate. Here's what I've learned building products for African users and organisations."
 emoji: "🌍"
 ---
